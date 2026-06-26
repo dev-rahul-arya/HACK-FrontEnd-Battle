@@ -5,12 +5,18 @@ import { FeatureShowcase } from '@/components/sections/FeatureShowcase';
 import { Pricing } from '@/components/sections/Pricing';
 import { SocialProof } from '@/components/sections/SocialProof';
 import { NotFound } from '@/components/sections/NotFound';
+import { Auth } from '@/components/sections/Auth';
+import { BackToTop } from '@/components/ui/BackToTop';
 import { usePathname } from '@/lib/router';
 
 export default function App() {
   const pathname = usePathname();
 
-  // Any path other than the root has no content → custom 404.
+  if (pathname === '/auth') {
+    return <Auth />;
+  }
+
+  // Any other non-root path has no content → custom 404.
   if (pathname !== '/') {
     return <NotFound />;
   }
@@ -34,6 +40,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <BackToTop />
     </>
   );
 }

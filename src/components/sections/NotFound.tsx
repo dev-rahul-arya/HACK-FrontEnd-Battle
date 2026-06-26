@@ -18,7 +18,7 @@ export function NotFound() {
         <h1 className="mt-4 font-mono text-2xl font-semibold sm:text-3xl">
           This page hasn’t shipped yet.
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-noir-500">
+        <p className="mx-auto mt-4 max-w-md text-ink-muted">
           The page you’re looking for doesn’t exist or has moved. Let’s get you
           back to something that works.
         </p>

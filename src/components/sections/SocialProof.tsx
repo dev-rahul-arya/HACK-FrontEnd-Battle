@@ -1,15 +1,16 @@
 import type { Testimonial } from '@/data/testimonials';
 import { TESTIMONIALS } from '@/data/testimonials';
+import { Reveal } from '@/components/ui/Reveal';
 
 function TestimonialCard({ t }: { t: Testimonial }) {
   return (
-    <figure className="mx-3 flex w-[20rem] shrink-0 flex-col rounded-card border border-mystic-mint bg-white/70 p-7 shadow-soft transition-transform duration-350 ease-[var(--ease-out-soft)] hover:scale-[1.04] hover:shadow-card sm:w-[24rem]">
-      <blockquote className="text-base leading-relaxed text-oceanic-noir/90">
+    <figure className="mx-3 flex w-[20rem] shrink-0 flex-col rounded-card border border-line bg-surface/70 p-7 shadow-soft transition-transform duration-350 ease-[var(--ease-out-soft)] hover:scale-[1.04] hover:shadow-card sm:w-[24rem]">
+      <blockquote className="text-base leading-relaxed text-ink/90">
         “{t.quote}”
       </blockquote>
-      <figcaption className="mt-6 border-t border-mystic-mint pt-4">
+      <figcaption className="mt-6 border-t border-line pt-4">
         <span className="block font-mono text-sm font-semibold">{t.author}</span>
-        <span className="block text-sm text-noir-500">
+        <span className="block text-sm text-ink-muted">
           {t.role}, {t.company}
         </span>
       </figcaption>
@@ -31,7 +32,7 @@ export function SocialProof() {
       className="overflow-hidden py-20 md:py-28"
     >
       <div className="container-page">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="font-mono text-sm text-deep-saffron">Customers</p>
           <h2
             id="customers-heading"
@@ -39,7 +40,7 @@ export function SocialProof() {
           >
             Trusted by teams that ship.
           </h2>
-        </div>
+        </Reveal>
       </div>
 
       <div className="marquee mt-12 py-4">

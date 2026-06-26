@@ -19,6 +19,15 @@
   --color-saffron-600: #e07f1c;
   --color-saffron-100: #ffe9d2;
 
+  /* Semantic neutral tokens — these FLIP with the theme (light defaults here,
+     dark overrides under `html.dark`). Brand tokens above stay constant so the
+     pricing band + saffron accents look identical in both themes. */
+  --color-canvas: #f1f6f4; /* page background  */
+  --color-surface: #ffffff; /* cards / panels   */
+  --color-ink: #172b36; /* primary text     */
+  --color-ink-muted: #4a626e; /* secondary text   */
+  --color-line: #d9e8e2; /* borders / chips  */
+
   /* Typography */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -46,24 +55,36 @@
  * Base layer
  * ------------------------------------------------------------------ */
 @layer base {
+  /* Dark theme: override only the semantic neutral tokens. */
+  html.dark {
+    color-scheme: dark;
+    --color-canvas: #0d1820;
+    --color-surface: #15262e;
+    --color-ink: #eaf2ef;
+    --color-ink-muted: #9bb1bb;
+    --color-line: #28414b;
+  }
+
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    /* Smooth in-page navigation; offset for the sticky 64px navbar. */
+    /* Smooth in-page navigation; offset matches the 4rem (h-16) sticky navbar
+       so anchored sections sit flush beneath it instead of overshooting. */
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
   }
 
   /* Sections become anchor targets without hiding under the sticky header. */
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 4rem;
   }
 
   body {
-    background-color: var(--color-arctic-powder);
-    color: var(--color-oceanic-noir);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    transition: background-color 0.3s var(--ease-out-soft);
     font-feature-settings: 'cv11', 'ss01';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -132,25 +153,28 @@
   .btn-primary {
     --btn-fill: var(--color-deep-saffron);
     --btn-border: var(--color-deep-saffron);
-    --btn-bg: var(--color-arctic-powder);
-    color: var(--color-oceanic-noir); /* readable on saffron AND on powder */
+    --btn-bg: var(--color-surface); /* revealed surface on hover */
+    color: var(--color-oceanic-noir); /* readable on the saffron fill */
+  }
+  .btn-primary:hover {
+    color: var(--color-ink); /* readable on the revealed surface */
   }
 
   .btn-secondary {
     --btn-fill: var(--color-oceanic-noir);
     --btn-border: var(--color-oceanic-noir);
-    --btn-bg: var(--color-arctic-powder);
+    --btn-bg: var(--color-surface);
     color: var(--color-arctic-powder);
   }
   .btn-secondary:hover {
-    color: var(--color-oceanic-noir);
+    color: var(--color-ink);
   }
 
   .btn-ghost {
-    color: var(--color-oceanic-noir);
+    color: var(--color-ink);
   }
   .btn-ghost:hover {
-    background-color: color-mix(in srgb, var(--color-mystic-mint) 70%, transparent);
+    background-color: color-mix(in srgb, var(--color-line) 80%, transparent);
   }
 
   /* Auto-scrolling testimonials marquee (feedback #6).
@@ -183,6 +207,21 @@
     animation-play-state: paused;
   }
 
+  /* Scroll-entrance: items rise + fade when their container (or self) enters
+     the viewport. Staggered via inline `transition-delay`. */
+  .reveal-item {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.55s var(--ease-out-soft),
+      transform 0.55s var(--ease-out-soft);
+  }
+  .reveal-item.is-in,
+  .reveal-on .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+
   /* Smooth, GPU-friendly card hover (feedback #3). */
   .card-interactive {
     will-change: transform;
@@ -194,7 +233,7 @@
   .card-interactive:hover {
     transform: translate3d(0, -4px, 0);
     box-shadow: var(--shadow-lift);
-    border-color: color-mix(in srgb, var(--color-deep-saffron) 35%, var(--color-mystic-mint));
+    border-color: color-mix(in srgb, var(--color-deep-saffron) 35%, var(--color-line));
   }
 }
 

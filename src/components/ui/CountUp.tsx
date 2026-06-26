@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 interface CountUpProps {
@@ -19,8 +19,11 @@ function easeOutCubic(t: number) {
 
 /**
  * Animates the numeric portion of a label from 0 → target once `start` is
- * true (feedback #2). Non-numeric prefix/suffix (%, ms, M+, /5) are preserved,
- * and decimal precision is matched to the target. Honours reduced-motion.
+ * true. Non-numeric prefix/suffix (%, ms, M+, /5) are preserved and decimal
+ * precision is matched to the target. Honours reduced-motion.
+ *
+ * The value is parsed once (memoised) so the animation effect depends only on
+ * stable primitives — re-renders during the count never restart it.
  */
 export function CountUp({
   value,
@@ -29,19 +32,25 @@ export function CountUp({
   className,
 }: CountUpProps) {
   const reducedMotion = usePrefersReducedMotion();
-  const match = value.match(PARTS);
 
-  // Non-numeric values render verbatim.
-  const target = match ? parseFloat(match[2]) : 0;
-  const prefix = match?.[1] ?? '';
-  const suffix = match?.[3] ?? '';
-  const decimals = match?.[2].includes('.') ? match[2].split('.')[1].length : 0;
+  const parsed = useMemo(() => {
+    const match = value.match(PARTS);
+    if (!match) return null;
+    const numeric = match[2];
+    return {
+      prefix: match[1],
+      suffix: match[3],
+      target: parseFloat(numeric),
+      decimals: numeric.includes('.') ? numeric.split('.')[1].length : 0,
+    };
+  }, [value]);
 
-  const [display, setDisplay] = useState(() => (match ? 0 : NaN));
+  const target = parsed?.target ?? 0;
+  const [display, setDisplay] = useState(0);
   const frame = useRef<number>(0);
 
   useEffect(() => {
-    if (!match) return;
+    if (!parsed) return;
     if (!start || reducedMotion) {
       setDisplay(target);
       return;
@@ -52,23 +61,27 @@ export function CountUp({
       if (startTime === null) startTime = now;
       const progress = Math.min((now - startTime) / durationMs, 1);
       setDisplay(target * easeOutCubic(progress));
-      if (progress < 1) frame.current = requestAnimationFrame(tick);
+      if (progress < 1) {
+        frame.current = requestAnimationFrame(tick);
+      } else {
+        setDisplay(target); // pin to the exact final value
+      }
     };
 
     frame.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame.current);
-  }, [start, target, durationMs, reducedMotion, match]);
+  }, [start, target, durationMs, reducedMotion, parsed]);
 
-  if (!match) return <span className={className}>{value}</span>;
+  if (!parsed) return <span className={className}>{value}</span>;
 
   return (
     <span className={className}>
-      {prefix}
+      {parsed.prefix}
       {display.toLocaleString(undefined, {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
+        minimumFractionDigits: parsed.decimals,
+        maximumFractionDigits: parsed.decimals,
       })}
-      {suffix}
+      {parsed.suffix}
     </span>
   );
 }

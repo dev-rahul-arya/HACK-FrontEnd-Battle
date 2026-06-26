@@ -18,7 +18,7 @@ export function Hero() {
     >
       <div className="container-page grid gap-16 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <div className="animate-fade-rise">
-          <span className="inline-flex items-center gap-2 rounded-pill border border-mystic-mint bg-mystic-mint/50 px-3 py-1 font-mono text-xs text-noir-500">
+          <span className="inline-flex items-center gap-2 rounded-pill border border-line bg-line/40 px-3 py-1 font-mono text-xs text-ink-muted">
             <Icon name="arrow-trending-up" size={14} className="text-deep-saffron" />
             Now with AI forecasting
           </span>
@@ -30,7 +30,7 @@ export function Hero() {
             Turn raw data into automated workflows.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-noir-500">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
             Arctic is the AI-native platform that builds, runs, and monitors
             production-grade data pipelines — so your team ships insight in
             minutes, not weeks.
@@ -50,26 +50,26 @@ export function Hero() {
         {/* Product visual placeholder — replaced with a real mock in polish pass. */}
         <div
           aria-hidden
-          className="animate-fade-rise rounded-card border border-mystic-mint bg-white/60 p-2 shadow-card"
+          className="animate-fade-rise rounded-card border border-line bg-surface/60 p-2 shadow-card"
         >
-          <div className="grid aspect-[4/3] place-items-center rounded-[1.1rem] bg-gradient-to-br from-mystic-mint/60 to-arctic-powder">
-            <Icon name="chart-pie" size={88} className="text-oceanic-noir/30" />
+          <div className="grid aspect-[4/3] place-items-center rounded-[1.1rem] bg-gradient-to-br from-line/60 to-canvas">
+            <Icon name="chart-pie" size={88} className="text-ink/25" />
           </div>
         </div>
       </div>
 
       {/* Trust strip */}
-      <div className="border-y border-mystic-mint/60 bg-white/40">
+      <div className="border-y border-line/60 bg-surface/40">
         <dl
           ref={stats.ref}
           className="container-page grid grid-cols-2 gap-6 py-8 sm:grid-cols-4"
         >
           {STATS.map((stat) => (
             <div key={stat.id} className="text-center sm:text-left">
-              <dt className="font-mono text-2xl font-semibold text-oceanic-noir sm:text-3xl">
+              <dt className="font-mono text-2xl font-semibold text-ink sm:text-3xl">
                 <CountUp value={stat.value} start={stats.inView} />
               </dt>
-              <dd className="mt-1 text-sm text-noir-500">{stat.label}</dd>
+              <dd className="mt-1 text-sm text-ink-muted">{stat.label}</dd>
             </div>
           ))}
         </dl>

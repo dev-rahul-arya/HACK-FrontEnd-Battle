@@ -1,22 +1,26 @@
-import { Icon } from '@/components/ui/Icon';
+import { useState } from 'react';
 import { FEATURES } from '@/data/features';
+import { useIsMobile } from '@/hooks/useMediaQuery';
+import { BentoGrid } from '@/components/features/BentoGrid';
+import { Accordion } from '@/components/features/Accordion';
+import { Reveal } from '@/components/ui/Reveal';
 
 /**
- * SCAFFOLD — renders the shared feature dataset as a simple grid.
- *
- * Post-resume "actual work" replaces this with the real responsive
- * Bento Grid (desktop) ⇄ Accordion (mobile) that share active-item state
- * across the breakpoint. The data contract (`FEATURES`) is already final, so
- * that work is purely presentational.
+ * Feature showcase. The active-feature id is owned here and shared by both the
+ * desktop Bento Grid and the mobile Accordion, so it survives the layout swap:
+ * hover card #4 on desktop → resize to mobile → Accordion item #4 is open.
  */
 export function FeatureShowcase() {
+  const isMobile = useIsMobile();
+  const [activeId, setActiveId] = useState<string | null>(FEATURES[0].id);
+
   return (
     <section
       id="features"
       aria-labelledby="features-heading"
       className="container-page py-20 md:py-28"
     >
-      <div className="max-w-2xl">
+      <Reveal className="max-w-2xl">
         <p className="font-mono text-sm text-deep-saffron">Platform</p>
         <h2
           id="features-heading"
@@ -24,28 +28,19 @@ export function FeatureShowcase() {
         >
           Everything you need to ship data products.
         </h2>
-        <p className="mt-4 text-lg text-noir-500">
+        <p className="mt-4 text-lg text-ink-muted">
           One platform for pipelines, automation, insight, and governance —
           built for engineers, trusted by security teams.
         </p>
-      </div>
+      </Reveal>
 
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map((feature) => (
-          <li
-            key={feature.id}
-            className="card-interactive group rounded-card border border-mystic-mint bg-white/60 p-6 shadow-soft"
-          >
-            <span className="grid size-11 place-items-center rounded-xl bg-mystic-mint text-oceanic-noir transition-colors duration-150 group-hover:bg-deep-saffron">
-              <Icon name={feature.icon} size={22} />
-            </span>
-            <h3 className="mt-5 font-mono text-lg font-semibold">{feature.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-noir-500">
-              {feature.summary}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-12">
+        {isMobile ? (
+          <Accordion activeId={activeId} onToggle={setActiveId} />
+        ) : (
+          <BentoGrid activeId={activeId} onActivate={setActiveId} />
+        )}
+      </div>
     </section>
   );
 }

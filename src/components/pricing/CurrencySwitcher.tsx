@@ -1,7 +1,8 @@
 import { PRICING_MATRIX, type CurrencyCode } from '@/data/pricing';
 import { setCurrency, usePricingSelection } from '@/lib/pricingStore';
 
-const CURRENCIES = Object.keys(PRICING_MATRIX.currencies) as CurrencyCode[];
+// Explicit display order (USD, INR, EUR) rather than object-key order.
+const CURRENCIES: CurrencyCode[] = ['USD', 'INR', 'EUR'];
 
 /** Segmented control for currency. Subscribes only to the `currency` slice. */
 export function CurrencySwitcher() {

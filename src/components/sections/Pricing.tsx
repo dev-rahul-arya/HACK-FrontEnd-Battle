@@ -4,6 +4,7 @@ import { TIER_CONTENT } from '@/data/pricing';
 import { CurrencySwitcher } from '@/components/pricing/CurrencySwitcher';
 import { BillingToggle } from '@/components/pricing/BillingToggle';
 import { PriceValue } from '@/components/pricing/PriceValue';
+import { Reveal } from '@/components/ui/Reveal';
 
 /**
  * Pricing section. Currency + billing controls live in their own components
@@ -19,7 +20,7 @@ export function Pricing() {
       className="bg-oceanic-noir text-arctic-powder"
     >
       <div className="container-page py-20 md:py-28">
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <p className="font-mono text-sm text-deep-saffron">Pricing</p>
           <h2
             id="pricing-heading"
@@ -30,9 +31,9 @@ export function Pricing() {
           <p className="mt-4 text-lg text-arctic-powder/70">
             Start free. Upgrade when your pipelines do.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+        <div className="mt-10 flex flex-col items-center gap-4">
           <BillingToggle />
           <CurrencySwitcher />
         </div>

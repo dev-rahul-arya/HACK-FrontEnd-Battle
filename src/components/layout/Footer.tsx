@@ -1,5 +1,6 @@
 import { AppLink } from '@/components/ui/AppLink';
 import { Logo } from '@/components/ui/Logo';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 interface FooterLink {
   label: string;
@@ -40,26 +41,26 @@ const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-mystic-mint/60 bg-white/40">
+    <footer className="border-t border-line/60 bg-surface/40">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_repeat(3,1fr)]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm text-noir-500">
+          <p className="mt-4 max-w-xs text-sm text-ink-muted">
             The AI-native platform for production data automation.
           </p>
         </div>
 
         {FOOTER_COLUMNS.map((col) => (
           <nav key={col.heading} aria-label={col.heading}>
-            <h2 className="font-mono text-sm font-semibold text-oceanic-noir">
+            <h2 className="font-mono text-sm font-semibold text-ink">
               {col.heading}
             </h2>
-            <ul className="mt-4 flex flex-col gap-3 text-sm text-noir-500">
+            <ul className="mt-4 flex flex-col gap-3 text-sm text-ink-muted">
               {col.links.map((link) => (
                 <li key={link.label}>
                   <AppLink
                     href={link.href}
-                    className="inline-block rounded transition-colors duration-150 hover:text-oceanic-noir"
+                    className="inline-block rounded transition-colors duration-150 hover:text-ink"
                   >
                     {link.label}
                   </AppLink>
@@ -70,10 +71,13 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="border-t border-mystic-mint/60">
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-sm text-noir-500 sm:flex-row">
+      <div className="border-t border-line/60">
+        <div className="container-page flex flex-col items-center justify-between gap-4 py-6 text-sm text-ink-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Arctic, Inc. All rights reserved.</p>
-          <p className="font-mono text-xs">Built for Frontend Battle.</p>
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            <p className="font-mono text-xs">Built for Frontend Battle.</p>
+          </div>
         </div>
       </div>
     </footer>
