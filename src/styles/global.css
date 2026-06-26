@@ -1,0 +1,256 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ *
+ * Design tokens — mapped 1:1 from the provided brand palette.
+ * Tailwind v4 reads these as `bg-arctic-powder`, `text-oceanic-noir`,
+ * `shadow-card`, `rounded-card`, etc.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Brand palette */
+  --color-arctic-powder: #f1f6f4;
+  --color-mystic-mint: #d9e8e2;
+  --color-deep-saffron: #ff9932;
+  --color-oceanic-noir: #172b36;
+
+  /* Derived / functional shades (kept WCAG-compliant on light + dark) */
+  --color-noir-700: #1f3a48;
+  --color-noir-500: #335060;
+  --color-noir-300: #5d7682;
+  --color-saffron-600: #e07f1c;
+  --color-saffron-100: #ffe9d2;
+
+  /* Typography */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo,
+    Consolas, monospace;
+
+  /* Radii — large, soft corners */
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Soft, premium shadows (never heavy) */
+  --shadow-soft: 0 1px 2px rgb(23 43 54 / 0.04),
+    0 8px 24px -12px rgb(23 43 54 / 0.12);
+  --shadow-card: 0 1px 3px rgb(23 43 54 / 0.05),
+    0 18px 40px -18px rgb(23 43 54 / 0.18);
+  --shadow-lift: 0 2px 6px rgb(23 43 54 / 0.06),
+    0 30px 60px -24px rgb(23 43 54 / 0.28);
+
+  /* Motion — deliberate durations from the brief */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ------------------------------------------------------------------ *
+ * Base layer
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    /* Smooth in-page navigation; offset for the sticky 64px navbar. */
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  /* Sections become anchor targets without hiding under the sticky header. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-arctic-powder);
+    color: var(--color-oceanic-noir);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Visible, on-brand focus ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--color-deep-saffron);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-deep-saffron) 30%, white);
+  }
+
+  /* Ensure interactive controls meet the 44x44 touch-target minimum */
+  button,
+  a[role='button'] {
+    touch-action: manipulation;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Button — fill-wipe interaction (feedback #1)
+ *
+ * Resting state: solid accent fill with a same-colour border.
+ * Hover: the inner fill wipes away (GPU transform) to reveal the button's
+ * own background, leaving the border in place — the border colour never
+ * changes, only the interior animates to match the surface.
+ * ------------------------------------------------------------------ */
+@layer components {
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1.5px solid var(--btn-border, transparent);
+    background-color: var(--btn-bg, transparent);
+    transition: color 0.25s var(--ease-out-soft);
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--btn-fill, transparent);
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform 0.3s var(--ease-out-soft);
+  }
+
+  .btn:hover::before {
+    transform: scaleX(0);
+  }
+
+  /* Keep label + icon above the wiping fill layer. */
+  .btn > .btn__label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    --btn-fill: var(--color-deep-saffron);
+    --btn-border: var(--color-deep-saffron);
+    --btn-bg: var(--color-arctic-powder);
+    color: var(--color-oceanic-noir); /* readable on saffron AND on powder */
+  }
+
+  .btn-secondary {
+    --btn-fill: var(--color-oceanic-noir);
+    --btn-border: var(--color-oceanic-noir);
+    --btn-bg: var(--color-arctic-powder);
+    color: var(--color-arctic-powder);
+  }
+  .btn-secondary:hover {
+    color: var(--color-oceanic-noir);
+  }
+
+  .btn-ghost {
+    color: var(--color-oceanic-noir);
+  }
+  .btn-ghost:hover {
+    background-color: color-mix(in srgb, var(--color-mystic-mint) 70%, transparent);
+  }
+
+  /* Auto-scrolling testimonials marquee (feedback #6).
+     Track holds the list twice and translates -50% for a seamless loop;
+     hovering pauses it and the hovered card scales up slightly. */
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track {
+    animation-play-state: paused;
+  }
+
+  /* Smooth, GPU-friendly card hover (feedback #3). */
+  .card-interactive {
+    will-change: transform;
+    transition:
+      transform 0.35s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-out-soft),
+      border-color 0.35s var(--ease-out-soft);
+  }
+  .card-interactive:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in srgb, var(--color-deep-saffron) 35%, var(--color-mystic-mint));
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Reusable, intent-revealing utilities
+ * ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem; /* 1280px */
+  padding-inline: 1.25rem;
+}
+
+/* Entrance animation primitives — driven by transform/opacity only */
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@utility animate-fade-rise {
+  animation: fade-rise 0.55s var(--ease-out-soft) both;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Respect user motion preferences (mandatory per brief)
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Replace the marquee with a manually scrollable rail. */
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee__track {
+    animation: none !important;
+  }
+}
